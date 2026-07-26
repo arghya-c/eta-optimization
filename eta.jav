@@ -1,4 +1,3 @@
-\begin{lstlisting}[language=Java]
 public class FindEta {
 
     static final int MAX_I = 100;
@@ -123,4 +122,3 @@ public class FindEta {
         */
     }
 }
-\end{lstlisting}
