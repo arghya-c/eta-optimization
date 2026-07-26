@@ -22,7 +22,9 @@ public class FindEta {
         }
     }
 
-    static boolean simulate(double eta, double alpha1) {
+    static boolean simulate(double eta,
+                            double alpha1,
+                            boolean print) {
 
         double[] alpha = new double[MAX_I + 1];
         double[] beta = new double[MAX_I + 1];
@@ -35,6 +37,18 @@ public class FindEta {
 
         if (alpha[1] + beta[1] + EPS < eta)
             return false;
+
+        if (print) {
+            System.out.println();
+            System.out.printf("%4s %18s %18s %18s%n",
+                    "i", "x_i", "alpha_i", "beta_i");
+            System.out.println(
+                    "--------------------------------------------------------------------------");
+
+            System.out.printf(
+                    "%4d %18.15f %18.15f %18.15f%n",
+                    1, x[1], alpha[1], beta[1]);
+        }
 
         for (int i = 2; i <= MAX_I; i++) {
 
@@ -74,6 +88,12 @@ public class FindEta {
 
             if (alpha[i] + beta[i] + EPS < eta)
                 return false;
+
+            if (print) {
+                System.out.printf(
+                        "%4d %18.15f %18.15f %18.15f%n",
+                        i, x[i], alpha[i], beta[i]);
+            }
         }
 
         return true;
@@ -86,7 +106,7 @@ public class FindEta {
             double alpha1 =
                     (s / (double) ALPHA_STEPS) / 3.0;
 
-            if (simulate(eta, alpha1))
+            if (simulate(eta, alpha1, false))
                 return true;
         }
 
@@ -110,15 +130,18 @@ public class FindEta {
                 hi = mid;
         }
 
-        System.out.printf(
-                "Maximum eta = %.15f%n", lo);
+        System.out.printf("Maximum eta = %.15f%n", lo);
 
-        /*
-        System.out.println("\nD values:");
-        for (int i = 1; i <= MAX_I; i++) {
-            System.out.printf("%2d : %.15f%n",
-                    i, D[i]);
+            for (int s = 0; s <= ALPHA_STEPS; s++) {
+
+                double alpha1 = (s / (double) ALPHA_STEPS) / 3.0;
+
+                if (simulate(lo, alpha1, false)) {
+
+                simulate(lo, alpha1, true);
+
+                break;
+            }
         }
-        */
     }
 }
